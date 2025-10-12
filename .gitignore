@@ -2,3 +2,6 @@
 target/
 dbt_packages/
 logs/
+package-lock.yml
+package-lock.json
+dbt_project.yml

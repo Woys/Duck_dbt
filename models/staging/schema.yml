@@ -1,0 +1,44 @@
+version: 2
+
+sources:
+  - name: s3
+    tables:
+      - name: top_podcasts
+        meta:
+          external_location: "{{ 's3://' ~ (var('s3_bucket', env_var('SP_S3_BUCKET'))) ~ '/top-podcasts/*.parquet' }}"
+          file_format: parquet
+
+      - name: countries
+        meta:
+          external_location: "{{ 's3://' ~ (var('s3_bucket', env_var('SP_S3_BUCKET'))) ~ '/dbt/Countries.csv' }}"
+          file_format: csv
+
+models:
+  - name: int_stg_top_podcasts
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [date, rank, country]
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: rank
+        tests: [not_null]
+      - name: country
+        tests: [not_null]
+
+  - name: stg_top_podcasts
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [date, rank, region]
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: rank
+        tests: [not_null]
+      - name: region
+        tests: [not_null]
+
+  - name: stg_countries
+    columns:
+      - name: region
+        tests: [not_null, unique]
