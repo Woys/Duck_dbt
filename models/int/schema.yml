@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_stg_top_podcasts
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [date, rank, country]
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: rank
+        tests: [not_null]
+      - name: country
+        tests: [not_null]
