@@ -30,6 +30,10 @@ models:
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns: [date, rank, region]
+      - dbt_utils.recency:
+          datepart: day
+          field: date
+          interval: 2
     columns:
       - name: date
         tests: [not_null]
@@ -37,6 +41,7 @@ models:
         tests: [not_null]
       - name: region
         tests: [not_null]
+
 
   - name: stg_countries
     columns:
