@@ -48,5 +48,5 @@ from main
 where date::date >= '{{ var("start_date") }}' 
   and date::date < '{{ var("end_date") }}'
 {% elif is_incremental() %}
-where date::date > (select coalesce(max(date), '1900-01-01') from {{ this }})
+where date::date > (select max(date) from {{ this }})
 {% endif %}

@@ -21,5 +21,5 @@ left join stg_countries on stg_top_podcasts.region = stg_countries.country
 where stg_top_podcasts.date::date >= '{{ var("start_date") }}' 
   and stg_top_podcasts.date::date < '{{ var("end_date") }}'
 {% elif is_incremental() %}
-where stg_top_podcasts.date::date > (select coalesce(max(date), '1900-01-01') from {{ this }})
+where stg_top_podcasts.date::date > (select max(date) from {{ this }})
 {% endif %}
