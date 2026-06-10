@@ -14,19 +14,6 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
-on-run-start:
-  - |
-      INSTALL httpfs;
-      LOAD httpfs;
-
-      -- pull from your shell env
-      CREATE SECRET (
-        TYPE s3,
-        KEY_ID '{{ env_var("AWS_LOGIN") }}',
-        SECRET '{{ env_var("AWS_PASSWORD") }}',
-        REGION '{{ env_var("AWS_REGION", "us-east-1") }}'
-      );
-
 models:
   duck_dbt:
     staging:

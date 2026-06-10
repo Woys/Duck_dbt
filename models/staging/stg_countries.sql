@@ -3,6 +3,6 @@ with main as (
 )
 
 select 
-  Code::text as region,
-  Country::text as country
+  code::text as country,
+  country::text as region
 from main

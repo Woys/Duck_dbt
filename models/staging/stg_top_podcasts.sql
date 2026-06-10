@@ -1,3 +1,8 @@
+{{ config(
+    materialized='incremental',
+    unique_key=['date', 'rank', 'region']
+) }}
+
 with main as (
   select * from {{ source("s3", "top_podcasts") }}
 )
@@ -38,3 +43,10 @@ select
   end as show_languages,
   "show.copyrights"::text as show_copyrights
 from main
+
+{% if var('start_date', False) and var('end_date', False) %}
+where date::date >= '{{ var("start_date") }}' 
+  and date::date < '{{ var("end_date") }}'
+{% elif is_incremental() %}
+where date::date > (select coalesce(max(date), '1900-01-01') from {{ this }})
+{% endif %}

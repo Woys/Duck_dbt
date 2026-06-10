@@ -1,3 +1,8 @@
+{{ config(
+    materialized='incremental',
+    unique_key=['date', 'rank', 'region']
+) }}
+
 with main as (
     select * from {{ref('int_stg_top_podcasts')}}
 )
@@ -5,7 +10,7 @@ with main as (
 select 
   date,
   rank,
-  country,
+  region,
   chart_rank_move,
   episode_uri,
   show_uri,
@@ -22,3 +27,10 @@ select
   show_media_type,
   show_total_episodes
 from main
+
+{% if var('start_date', False) and var('end_date', False) %}
+where date::date >= '{{ var("start_date") }}' 
+  and date::date < '{{ var("end_date") }}'
+{% elif is_incremental() %}
+where date::date > (select coalesce(max(date), '1900-01-01') from {{ this }})
+{% endif %}

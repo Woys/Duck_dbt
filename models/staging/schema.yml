@@ -10,7 +10,7 @@ sources:
 
       - name: countries
         meta:
-          external_location: "{{ 's3://' ~ (var('s3_bucket', env_var('SP_S3_BUCKET'))) ~ '/dbt/Countries.csv' }}"
+          external_location: "{{ 's3://' ~ (var('s3_bucket', env_var('SP_S3_BUCKET'))) ~ '/datasets/other/Countries.csv' }}"
           file_format: csv
 
 models:
